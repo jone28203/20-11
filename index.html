@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thiệp 20/11</title>
+<style>
+    body {
+        font-family: 'Times New Roman', serif;
+        background: #ffe7d1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden; /* để hoa rơi không xuất hiện thanh cuộn */
+    }
+
+    /* 🌸 Hoa rơi */
+    .petal {
+        position: fixed;
+        top: -10px;
+        font-size: 22px;
+        color: #ff7eb3;
+        opacity: 0.9;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0.5; }
+    }
+
+    /* 🌸 Thiệp */
+    .card-container {
+        perspective: 1200px;
+        cursor: pointer;
+        z-index: 5;
+    }
+
+    .card {
+        width: 750px;
+        height: 420px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 1.5s ease;
+    }
+
+    .open .card {
+        transform: rotateY(-180deg);
+    }
+
+    .card-front, .card-back {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        backface-visibility: hidden;
+        border: 2px solid #b5651d;
+        border-radius: 12px;
+        background: #fff7ee;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .card-front {
+        background: linear-gradient(135deg,#ffecd2,#fcb69f);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 34px;
+        color: #7a3e00;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .card-back {
+        transform: rotateY(180deg);
+        display: flex;
+        flex-direction: row;
+        gap: 25px;
+    }
+
+    .video-box {
+        width: 45%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0 12px rgba(0,0,0,0.3);
+        background: black;
+    }
+
+    .video-box video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .message {
+        width: 55%;
+        font-size: 18px;
+        line-height: 1.55;
+        color: #5b2c00;
+        white-space: pre-line;
+        overflow-y: auto;
+        border-left: 2px solid #b5651d;
+        padding-left: 18px;
+        padding-right: 10px;
+        opacity: 0;
+        height: 100%;
+    }
+
+    .message::-webkit-scrollbar {
+        width: 8px;
+    }
+    .message::-webkit-scrollbar-thumb {
+        background: #c48b47;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<!-- 🌸 Thiệp chính -->
+<div class="card-container" onclick="openCard()">
+    <div class="card">
+        <div class="card-front">💐 Chúc Mừng Ngày 20 - 11 💐</div>
+
+        <div class="card-back">
+            <div class="video-box">
+                <video id="autoVideo"  autoplay playsinline>
+                    <source src="Video20-11.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let isOpened = false;
+
+function openCard() {
+    if (isOpened) return;
+    isOpened = true;
+
+    document.querySelector('.card-container').classList.add('open');
+
+    setTimeout(() => {
+        document.getElementById("autoVideo").play();
+    }, 1600);
+
+    setTimeout(typeMessage, 1500);
+}
+
+/* ----- Lời chúc ----- */
+const text = `
+Nhân ngày Nhà giáo Việt Nam 20/11,
+em xin gửi đến cô những lời chúc chân thành và đẹp đẽ nhất.
+
+Cảm ơn cô vì đã luôn tận tâm dạy dỗ, truyền cho chúng em không chỉ kiến thức
+mà còn cả tình yêu thương, sự kiên nhẫn và niềm tin vào tương lai.
+
+Chúc cô luôn mạnh khỏe, hạnh phúc và giữ mãi ngọn lửa nhiệt huyết
+để tiếp tục dìu dắt bao thế hệ học trò trên con đường trưởng thành.
+
+Em luôn nhớ về khoảng thời gian được học dưới mái lớp của cô
+với tất cả sự biết ơn và trân trọng. 💐
+`;
+
+let i = 0;
+
+function typeMessage() {
+    const msg = document.getElementById("message");
+    msg.style.opacity = 1;
+
+    const typer = setInterval(() => {
+        msg.textContent += text[i];
+        i++;
+        if (i >= text.length) clearInterval(typer);
+    }, 40);
+}
+
+/* 🌸 HIỆU ỨNG HOA RƠI */
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (18 + Math.random() * 10) + "px";
+    petal.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 9000);
+}
+
+setInterval(createPetal, 300);
+</script>
+
+</body>
+</html>
